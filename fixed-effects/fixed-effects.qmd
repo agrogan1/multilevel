@@ -54,7 +54,7 @@ If @eq-regression is true, then the below must also be true:
 
 $$\bar y_i = \beta_0 + \beta_1 \bar x_i + u_{0i} + \bar e_i$$ {#eq-between}
 
-This is sometimes called the between estimator.
+This is sometimes called the *between* estimator.
 
 ## The Fixed Effects Estimator
 
