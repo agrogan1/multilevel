@@ -1,0 +1,107 @@
+---
+title: "Within And Between"
+subtitle: "Calculating Within and Between With Longitudinal Data"
+author: 
+  - name: "Andy Grogan-Kaylor"
+    url: https://agrogan1.github.io/
+date: "today"
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: yeti
+    highlight-style: haddock
+  pdf: 
+    toc: true
+    number-sections: true
+---
+
+A quick post on calculating within and between variables in longitudinal data. 
+
+I use data from my [Multilevel Workshop](https://agrogan1.github.io/multilevel-workshop/) site, and focus on the variable `warmth`.
+
+# Calculations
+
+::: {.panel-tabset}
+## R 
+
+### Call Libraries And Set Options
+
+```{r}
+#| message: false
+
+library(haven) # read Stata data
+
+library(dplyr) # data wrangling
+
+library(skimr) # descriptive statistics
+
+library(Statamarkdown) # use Stata
+
+options(scipen = 999) # heavily penalize scientific notation
+
+```
+
+### Get Data
+
+```{r}
+
+simulated_multilevel_longitudinal_data <- read_dta("https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_longitudinal_data.dta")
+
+```
+
+### Calculate Within And Between
+
+```{r}
+
+mynewdata <- simulated_multilevel_longitudinal_data %>%
+  group_by(id) %>% # group by id
+  mutate(mean_warmth = mean(warmth)) %>% # person centered mean
+  mutate(dev_warmth = warmth - mean_warmth) %>% # deviation from person centered mean
+  ungroup() # remember to un-group!
+
+```
+
+## Stata
+
+### Get Data
+
+```{stata, collectcode=TRUE}
+
+use "https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_longitudinal_data.dta"
+
+```
+
+### Calculate Within And Between
+
+```{stata, collectcode=TRUE}
+
+bysort id: egen mean_warmth = mean(warmth) // person centered mean
+
+generate dev_warmth = warmth - mean_warmth // deviation from person centered mean
+
+```
+
+:::
+
+# Check Descriptive Statistics Of The Two Approaches
+
+## R
+
+```{r}
+
+mynewdata %>% 
+  skim(ends_with("warmth")) %>% 
+  print(include_summary = FALSE) # descriptive statistics
+
+```
+
+## Stata
+
+```{stata}
+
+summarize *warmth // descriptive statistics
+
+```
+
+
