@@ -12,16 +12,6 @@ format:
       dark: vapor
 ---
 
-```{r setup, include=FALSE}
-
-knitr::opts_chunk$set(echo = TRUE, 
-                      message = FALSE,
-                      warning = FALSE)
-
-library(sjPlot) # nice tables for MLM
-
-```
-
 # Set Up 🌲
 
 You will need to install the relevant packages: `lme4` for frequentist MLM, and `brms`, which also installs `STAN`, for Bayesian MLM.
@@ -30,6 +20,12 @@ You will need to install the relevant packages: `lme4` for frequentist MLM, and 
 #| eval: false
  
 install.packages(c("lme4", "brms"))
+
+```
+
+```{r}
+
+library(sjPlot) # nice tables for MLM
 
 ```
 
@@ -84,7 +80,11 @@ $$\text{height}_{it} = \beta_0 + \beta \text{agebase} + \beta \text{site} + \bet
 
 Both `lmer` (frequentist MLM) and `brms` (Bayesian MLM) use the idea of translating the above equation into a *formula*:
 
-`height ~ age_base + site + (1 | tree_ID)`
+`height ~ age_base * site + (1 | tree_ID)`
+
+::: {.callout-note}
+NB: `*` provides both an interaction term and main effects.
+:::
 
 # Graph (Spaghetti Plot)
 
@@ -114,8 +114,6 @@ ggplot(gutten,
 
 # Frequentist Model in `lmer` 🌲
 
-> NB: `*` provides both an interaction term and main effects.
- 
 ```{r}
 #| label: frequentist
 
@@ -130,7 +128,9 @@ tab_model(fit1)
 
 # Bayesian Model With `brms` (Less Informative Default Priors) 🌲
 
-> The models below take a non-trivial amount of time to run.
+::: {.callout-note}
+The models below take a non-trivial amount of time to run.
+:::
 
 ```{r}
 #| label: Bayes1
@@ -178,7 +178,9 @@ tab_model(fit3)
 
 # Plot Posterior Distributions and Trace Plots 🌲
 
-> `plot(fit3)` will give me a reasonable plot of *every* parameter, but the layout may not be optimal. I am using separate plot calls below, but to do so, I need to know the *names* of the parameters, which can be tricky in `brms`. One way to do this is to use `plot(fit3)` to see all the parameter names, and then divide the single `plot` call into multiple `plot` calls to improve the layout.
+::: {.callout-note}
+`plot(fit3)` will give me a reasonable plot of *every* parameter, but the layout may not be optimal. I am using separate plot calls below, but to do so, I need to know the *names* of the parameters, which can be tricky in `brms`. One way to do this is to use `plot(fit3)` to see all the parameter names, and then divide the single `plot` call into multiple `plot` calls to improve the layout.
+:::
 
 ```{r}
 #| label: plotposterior
