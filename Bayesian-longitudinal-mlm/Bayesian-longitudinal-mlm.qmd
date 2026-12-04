@@ -7,9 +7,7 @@ format:
   html:
     toc: true
     number-sections: true
-    theme:
-      light: yeti
-      dark: vapor
+    theme: yeti
 ---
 
 # Set Up 🌲
@@ -93,6 +91,8 @@ Let's first graph the model to get a visual idea of likely model results.
 ```{r}
 #| label: graph
 #| code-fold: true
+#| warning: false
+#| message: false
  
 library(ggplot2)
 
@@ -104,7 +104,7 @@ ggplot(gutten,
               se = FALSE) + # linear model for each tree
   geom_smooth(method = "lm", 
               color = "red",
-              size = 2) + # linear model 
+              linewidth = 2) + # linear model 
   labs(title = "Tree Height As A Function Of Age") +
   scale_color_viridis_d() + # nice graph colors for trees
   theme_minimal() +
