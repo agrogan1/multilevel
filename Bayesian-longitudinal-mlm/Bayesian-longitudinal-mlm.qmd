@@ -8,6 +8,8 @@ format:
     toc: true
     number-sections: true
     theme: yeti
+    css: styles.css
+    lightbox: true
 ---
 
 # Set Up 🌲
