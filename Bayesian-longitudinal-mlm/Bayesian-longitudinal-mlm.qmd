@@ -78,9 +78,13 @@ gutten
 
 $$\text{height}_{it} = \beta_0 + \beta \text{agebase} + \beta \text{site} + \beta \text{agebase} \times \text{site} + u_{0 \text{ tree.ID}} + e_{it}$$
 
+::: {#tip-formulas .callout-tip}
+## Formulas
+
 Both `lmer` (frequentist MLM) and `brms` (Bayesian MLM) use the idea of translating the above equation into a *formula*:
 
 `height ~ age_base * site + (1 | tree_ID)`
+:::
 
 ::: {.callout-note}
 NB: `*` provides both an interaction term and main effects.

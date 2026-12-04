@@ -238,8 +238,20 @@ window.Quarto = {
 <section id="a-basic-multilevel-model" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> A Basic Multilevel Model 🌲</h1>
 <p><span class="math display">\[\text{height}_{it} = \beta_0 + \beta \text{agebase} + \beta \text{site} + \beta \text{agebase} \times \text{site} + u_{0 \text{ tree.ID}} + e_{it}\]</span></p>
+<div id="tip-formulas" class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip&nbsp;1: Formulas
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>Both <code>lmer</code> (frequentist MLM) and <code>brms</code> (Bayesian MLM) use the idea of translating the above equation into a <em>formula</em>:</p>
 <p><code>height ~ age_base * site + (1 | tree_ID)</code></p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -419,8 +431,8 @@ Attaching package: 'brms'</code></pre>
 <pre><code>
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 8.5e-05 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.85 seconds.
+Chain 1: Gradient evaluation took 0.000105 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 1.05 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -437,15 +449,15 @@ Chain 1: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 1: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 1: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 4.28 seconds (Warm-up)
-Chain 1:                2.588 seconds (Sampling)
-Chain 1:                6.868 seconds (Total)
+Chain 1:  Elapsed Time: 4.14 seconds (Warm-up)
+Chain 1:                2.567 seconds (Sampling)
+Chain 1:                6.707 seconds (Total)
 Chain 1: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 3.2e-05 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.32 seconds.
+Chain 2: Gradient evaluation took 3.1e-05 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.31 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -462,9 +474,9 @@ Chain 2: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 2: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 2: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 2: 
-Chain 2:  Elapsed Time: 4.158 seconds (Warm-up)
-Chain 2:                2.573 seconds (Sampling)
-Chain 2:                6.731 seconds (Total)
+Chain 2:  Elapsed Time: 4.36 seconds (Warm-up)
+Chain 2:                2.578 seconds (Sampling)
+Chain 2:                6.938 seconds (Total)
 Chain 2: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
@@ -487,15 +499,15 @@ Chain 3: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 3: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 3: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 4.263 seconds (Warm-up)
-Chain 3:                2.571 seconds (Sampling)
-Chain 3:                6.834 seconds (Total)
+Chain 3:  Elapsed Time: 4.05 seconds (Warm-up)
+Chain 3:                2.569 seconds (Sampling)
+Chain 3:                6.619 seconds (Total)
 Chain 3: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
 Chain 4: 
-Chain 4: Gradient evaluation took 3e-05 seconds
-Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.3 seconds.
+Chain 4: Gradient evaluation took 3.1e-05 seconds
+Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.31 seconds.
 Chain 4: Adjust your expectations accordingly!
 Chain 4: 
 Chain 4: 
@@ -512,9 +524,9 @@ Chain 4: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 4: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 4: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 4: 
-Chain 4:  Elapsed Time: 4.402 seconds (Warm-up)
+Chain 4:  Elapsed Time: 4.114 seconds (Warm-up)
 Chain 4:                2.572 seconds (Sampling)
-Chain 4:                6.974 seconds (Total)
+Chain 4:                6.686 seconds (Total)
 Chain 4: </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab_model</span>(fit2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -531,8 +543,8 @@ Chain 4: </code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">Intercept</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">4.74</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">3.72&nbsp;–&nbsp;5.71</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">4.72</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">3.73&nbsp;–&nbsp;5.73</td>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">age.base</td>
@@ -541,7 +553,7 @@ Chain 4: </code></pre>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">site</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.02</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.01</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.36&nbsp;–&nbsp;-0.66</td>
 </tr>
 <tr>
@@ -555,12 +567,12 @@ Chain 4: </code></pre>
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">σ<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">-1.66</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">-1.68</td>
 </tr>
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">87.30</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">87.33</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
@@ -611,8 +623,8 @@ Chain 4: </code></pre>
 <pre><code>
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 1).
 Chain 1: 
-Chain 1: Gradient evaluation took 7.8e-05 seconds
-Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.78 seconds.
+Chain 1: Gradient evaluation took 7.4e-05 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.74 seconds.
 Chain 1: Adjust your expectations accordingly!
 Chain 1: 
 Chain 1: 
@@ -629,15 +641,15 @@ Chain 1: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 1: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 1: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 4.349 seconds (Warm-up)
-Chain 1:                2.632 seconds (Sampling)
-Chain 1:                6.981 seconds (Total)
+Chain 1:  Elapsed Time: 4.499 seconds (Warm-up)
+Chain 1:                2.569 seconds (Sampling)
+Chain 1:                7.068 seconds (Total)
 Chain 1: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
 Chain 2: 
-Chain 2: Gradient evaluation took 2.9e-05 seconds
-Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.29 seconds.
+Chain 2: Gradient evaluation took 2.7e-05 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.27 seconds.
 Chain 2: Adjust your expectations accordingly!
 Chain 2: 
 Chain 2: 
@@ -654,15 +666,15 @@ Chain 2: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 2: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 2: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 2: 
-Chain 2:  Elapsed Time: 3.975 seconds (Warm-up)
-Chain 2:                2.625 seconds (Sampling)
-Chain 2:                6.6 seconds (Total)
+Chain 2:  Elapsed Time: 4.457 seconds (Warm-up)
+Chain 2:                2.613 seconds (Sampling)
+Chain 2:                7.07 seconds (Total)
 Chain 2: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
 Chain 3: 
-Chain 3: Gradient evaluation took 2.7e-05 seconds
-Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.27 seconds.
+Chain 3: Gradient evaluation took 3.1e-05 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.31 seconds.
 Chain 3: Adjust your expectations accordingly!
 Chain 3: 
 Chain 3: 
@@ -679,15 +691,15 @@ Chain 3: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 3: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 3: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 3: 
-Chain 3:  Elapsed Time: 4.52 seconds (Warm-up)
-Chain 3:                2.557 seconds (Sampling)
-Chain 3:                7.077 seconds (Total)
+Chain 3:  Elapsed Time: 4.338 seconds (Warm-up)
+Chain 3:                2.58 seconds (Sampling)
+Chain 3:                6.918 seconds (Total)
 Chain 3: 
 
 SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
 Chain 4: 
-Chain 4: Gradient evaluation took 2.6e-05 seconds
-Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.26 seconds.
+Chain 4: Gradient evaluation took 2.7e-05 seconds
+Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.27 seconds.
 Chain 4: Adjust your expectations accordingly!
 Chain 4: 
 Chain 4: 
@@ -704,9 +716,9 @@ Chain 4: Iteration: 4000 / 5000 [ 80%]  (Sampling)
 Chain 4: Iteration: 4500 / 5000 [ 90%]  (Sampling)
 Chain 4: Iteration: 5000 / 5000 [100%]  (Sampling)
 Chain 4: 
-Chain 4:  Elapsed Time: 4.136 seconds (Warm-up)
-Chain 4:                2.655 seconds (Sampling)
-Chain 4:                6.791 seconds (Total)
+Chain 4:  Elapsed Time: 4.672 seconds (Warm-up)
+Chain 4:                2.565 seconds (Sampling)
+Chain 4:                7.237 seconds (Total)
 Chain 4: </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab_model</span>(fit3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -724,7 +736,7 @@ Chain 4: </code></pre>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">Intercept</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">4.72</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">3.77&nbsp;–&nbsp;5.70</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">3.74&nbsp;–&nbsp;5.71</td>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">age.base</td>
@@ -734,7 +746,7 @@ Chain 4: </code></pre>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">site</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.01</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.36&nbsp;–&nbsp;-0.68</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.37&nbsp;–&nbsp;-0.67</td>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">age_base:site</td>
@@ -747,12 +759,12 @@ Chain 4: </code></pre>
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">σ<sup>2</sup></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">-1.69</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">-1.66</td>
 </tr>
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">87.27</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="2">87.28</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
@@ -887,12 +899,12 @@ Note
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-1.36&nbsp;–&nbsp;-0.67</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">-5.79</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "><strong>&lt;0.001</strong></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col7">-1.02</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col7">-1.01</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col8">0.18</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col9">-1.36&nbsp;–&nbsp;-0.66</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  0">-1.01</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  1">0.18</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  2">-1.36&nbsp;–&nbsp;-0.68</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  2">-1.37&nbsp;–&nbsp;-0.67</td>
 </tr>
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">age_base:site</td>
@@ -915,12 +927,12 @@ Note
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "></td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "></td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  "></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col7">4.74</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col8">0.51</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col9">3.72&nbsp;–&nbsp;5.71</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col7">4.72</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col8">0.50</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  col9">3.73&nbsp;–&nbsp;5.73</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  0">4.72</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  1">0.50</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  2">3.77&nbsp;–&nbsp;5.70</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  2">3.74&nbsp;–&nbsp;5.71</td>
 </tr>
 <tr>
 <td colspan="12" style="font-weight:bold; text-align:left; padding-top:.8em;">Random Effects</td>
@@ -930,14 +942,14 @@ Note
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">σ<sup>2</sup></td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="5">5.04</td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">-1.66</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">-1.65</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">-1.67</td>
 </tr>
 
 <tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">τ<sub>00</sub></td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="5">2.46 <sub>tree_ID</sub></td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">87.26</td>
-<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">87.26</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">87.30</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">87.31</td>
 
 </tr><tr>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">ICC</td>
