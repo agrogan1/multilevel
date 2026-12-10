@@ -8,9 +8,7 @@ format:
     number-sections: true
     code-fold: true
     lightbox: true
-    theme:
-      light: yeti
-      dark: vapor
+    theme: yeti
 ---
 
 # Call Libraries
@@ -52,19 +50,24 @@ simulated_multilevel_longitudinal_data$id <- factor(simulated_multilevel_longitu
 
 clear3d()
 
+par3d(cex = 1.5)
+
 scatter3d(simulated_multilevel_longitudinal_data$outcome ~ 
             simulated_multilevel_longitudinal_data$warmth +
             simulated_multilevel_longitudinal_data$t,
           groups = simulated_multilevel_longitudinal_data$id,
           surface.col = 1:30,
           surface = TRUE,
-          xlab="x",
-          zlab = "t",
-          ylab = "Outcome")
+          xlab = "x",
+          zlab = "time",
+          ylab = "outcome",
+          # axis.ticks = FALSE,
+          # axis.scale = FALSE
+          )
 
-text3d(x=0, y=1, z=0, 
+text3d(x = 0, y = 1.25, z = 0, 
        "Three Dimensional Scatterplot & Spaghetti Plot",
-       cex = 2.0)
+       cex = 1.5)
 
 rglwidget()
 
