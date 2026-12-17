@@ -29,7 +29,7 @@ filters:
 
 # Key Idea
 
-::: {.callout-tip}
+::: {#tip-flexibility .callout-tip}
 ## Multilevel Models are Useful for Complicated Longitudinal Data and Research Designs
 
 Multilevel models are uniquely suited for complicated longitudinal data and research designs. Among other advantages, multilevel models are able to easily accommodate designs where individuals are observed at different times and different numbers of times.[^longdata]
@@ -139,7 +139,7 @@ Multilevel models for longitudinal data prefer data in long format.
 
 $$y_{it} = \beta_0 + \beta_1 t_{it} + \beta_2 x_{it} + u_{0i} + e_{it}$$ {#eq-longitudinal-mlm}
 
-::: {.callout-tip}
+::: {#tip-person-observations .callout-tip}
 ## Person-Observations
 
 Every row is a *person-observation* (person *i* observed at time *t*). Every person has *multiple rows*.
@@ -157,25 +157,27 @@ Every row is a *person-observation* (person *i* observed at time *t*). Every per
 8.  Unequally spaced time points are not a problem [@Raudenbush1995]. Every individual could have a *completely different set of time points* and even a *completely different number of time points* [@Hox2010; @Hox2018; @Singer2003; @Luke2004]. 
 
 
-::: {.callout-tip}
-## Key Idea
+::: {#tip-key-takeaway .callout-tip}
+## Key Takeaway
 
 Put more intuitively, (3) & (4) mean that individuals can enter the study late, can leave the study early, or can miss assessment points in the middle of the study without major problems for estimation of the model. (8) means that individual can be assessed at very different times, or even different numbers of times without presenting major issues for estimation.
 :::
 
-::: {.callout-caution}
+::: {#cau-bias .callout-caution}
 ## The Possibility of Selection Bias With Missing Data
 
 We do need to think very carefully about *why* individuals are missing from the data. Are they missing effectively at random? Or are there structural reasons that individuals may not be part of certain study waves? Often the individuals who have experienced the most trauma, violence or discrimination, or who have the lowest incomes are the ones who are not able to participate in every survey wave. While multilevel models are robust to these situations, we need to think carefully about whether we need to account for this possible selection bias, perhaps by imputing missing data. 
 :::
 
-::: {.callout-caution}
+::: {#cau-time .callout-caution}
 ## What Is The Appropriate Metric For Time?
 
 We do need to think carefully about what is the appropriate variable for time. Is it the variable we used to reshape the data--often `wave`--or some other more appropriate metric, like `age` or `time in study` [@Singer2003]?
 :::
 
-# References
+# Cross References {.appendix}
+
+@tip-key-takeaway
 
 
 
