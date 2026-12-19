@@ -20,12 +20,41 @@ A quick post on calculating within and between variables in longitudinal data.
 
 I use data from my [Multilevel Workshop](https://agrogan1.github.io/multilevel-workshop/) site, and focus on the variable `warmth`.
 
+```{r}
+#| echo: false
+#| output: false
+
+library(Statamarkdown) # use Stata
+
+```
+
+
 # Calculations
 
 ::: {.panel-tabset}
-## R 
+# Stata
 
-### Call Libraries And Set Options
+## Get Data
+
+```{stata, collectcode=TRUE}
+
+use "https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_longitudinal_data.dta"
+
+```
+
+## Calculate Within And Between
+
+```{stata, collectcode=TRUE}
+
+bysort id: egen mean_warmth = mean(warmth) // person centered mean
+
+generate dev_warmth = warmth - mean_warmth // deviation from person centered mean
+
+```
+
+# R 
+
+## Call Libraries And Set Options
 
 ```{r}
 #| message: false
@@ -36,13 +65,11 @@ library(dplyr) # data wrangling
 
 library(skimr) # descriptive statistics
 
-library(Statamarkdown) # use Stata
-
 options(scipen = 999) # heavily penalize scientific notation
 
 ```
 
-### Get Data
+## Get Data
 
 ```{r}
 
@@ -50,7 +77,7 @@ simulated_multilevel_longitudinal_data <- read_dta("https://github.com/agrogan1/
 
 ```
 
-### Calculate Within And Between
+## Calculate Within And Between
 
 ```{r}
 
@@ -61,27 +88,6 @@ mynewdata <- simulated_multilevel_longitudinal_data %>%
   ungroup() # remember to un-group!
 
 ```
-
-## Stata
-
-### Get Data
-
-```{stata, collectcode=TRUE}
-
-use "https://github.com/agrogan1/multilevel-workshop/raw/refs/heads/main/simulated_multilevel_longitudinal_data.dta"
-
-```
-
-### Calculate Within And Between
-
-```{stata, collectcode=TRUE}
-
-bysort id: egen mean_warmth = mean(warmth) // person centered mean
-
-generate dev_warmth = warmth - mean_warmth // deviation from person centered mean
-
-```
-
 :::
 
 # Check Descriptive Statistics Of The Two Approaches
@@ -103,5 +109,9 @@ mynewdata %>%
 summarize *warmth // descriptive statistics
 
 ```
+
+
+
+
 
 
